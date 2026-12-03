@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Function;
+import java.util.function.Supplier;
 
 public class Day01 implements Day {
 
@@ -42,9 +43,13 @@ public class Day01 implements Day {
                 .toList().stream()
                 .mapToLong(Long::parseLong)
                 .forEach( value -> map
-                        .computeIfAbsent(value, _ -> new AtomicInteger())
+                        .computeIfAbsent(value, supplier(AtomicInteger::new))
                         .incrementAndGet()
                 );
         return map;
+    }
+
+    private static <K, T> Function<K, T> supplier(Supplier<T> producer) {
+        return (_) -> producer.get();
     }
 }
