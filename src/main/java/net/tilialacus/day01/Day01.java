@@ -10,6 +10,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
+import static net.tilialacus.Util.supplier;
+
 public class Day01 implements Day {
 
     public static final Function<Map.Entry<Long, AtomicInteger>, Integer> asInt = a -> a.getValue().intValue();
@@ -47,9 +49,5 @@ public class Day01 implements Day {
                         .incrementAndGet()
                 );
         return map;
-    }
-
-    private static <K, T> Function<K, T> supplier(Supplier<T> producer) {
-        return (_) -> producer.get();
     }
 }
